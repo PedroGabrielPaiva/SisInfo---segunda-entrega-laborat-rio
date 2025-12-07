@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2> Categorias de Livros:</h2>
+<ul>
+    {% for categoria in categorias %}
+    <li>
+        <a href="{% url 'livros:category_detail' categoria.id %}"> 
+            {{ categoria.name }} 
+        </a>
+    </li>
+    {% empty %}
+    <li> Nenhuma categoria de livro cadastrada.</li>
+    {% endfor %}
+</ul>
+{% endblock content %}

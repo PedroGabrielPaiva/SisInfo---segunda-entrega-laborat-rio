@@ -1,0 +1,26 @@
+{% extends 'base.html'%}
+{% block content %}
+    <h2>Resenhas de Livros</h2>
+    <p>Aqui você encontrará as melhores resenhas de livros.</p>
+
+    <section>
+        <ul>
+            <li> <a href="{% url 'livros:search' %}">Buscar resenha</a></li>
+            <li><a href="{% url 'livros:create' %}">Adicionar nova resenha</a></li>
+        </ul>
+    </section>
+    
+    {% if resenha_list %} 
+    <section>
+        {% for r in resenha_list %} 
+        <article>
+            <a href="{% url 'livros:detail' r.id %}">
+                {{r.title}}
+            </a>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <p> Nenhuma resenha cadastrada.</p>
+    {% endif %}
+{% endblock content %}
